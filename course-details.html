@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Details | Springboard NextGen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+<div class="logo">Springboard<span>NextGen.</span></div>
+<a href="index.html" class="nav-btn">← Home</a>
+</nav>
+</header>
+
+<section class="section">
+
+<div class="section-heading">
+<span class="tag">COURSE INFORMATION</span>
+<h2 id="courseTitle">Course Details 📚</h2>
+<p id="courseDescription">Explore your learning journey.</p>
+</div>
+
+<div class="course-card" style="max-width:650px;margin:auto;text-align:center;">
+
+<div class="course-icon" id="courseIcon">📚</div>
+
+<h3 id="courseName">Select a Course</h3>
+
+<p id="courseTopics"></p>
+
+<h3>What You Will Learn</h3>
+<p id="courseLearning"></p>
+
+<button class="primary-btn" id="enrollButton">
+Enroll Now →
+</button>
+
+</div>
+
+</section>
+
+<footer>
+<h2>Springboard<span>NextGen.</span></h2>
+<p>Independent student redesign concept – Not an official Infosys platform.</p>
+</footer>
+
+<script>
+
+const courseData = {
+
+"Programming": {
+icon: "💻",
+description: "Learn coding fundamentals and problem-solving skills.",
+topics: "Variables, Loops, Functions, OOP",
+learning: "Programming logic, writing code and building applications."
+},
+
+"Cloud Computing": {
+icon: "☁️",
+description: "Understand cloud platforms and infrastructure.",
+topics: "AWS, Azure, IaaS, PaaS, SaaS",
+learning: "Cloud services, storage and virtual infrastructure."
+},
+
+"Cybersecurity": {
+icon: "🔐",
+description: "Discover digital security and protection concepts.",
+topics: "Networking, Linux, Security Basics",
+learning: "Security fundamentals, digital privacy and safe computing."
+},
+
+"Artificial Intelligence": {
+icon: "🤖",
+description: "Explore intelligent technologies.",
+topics: "AI, Machine Learning, Data Basics",
+learning: "AI concepts, machine learning and intelligent applications."
+}
+
+};
+
+const params = new URLSearchParams(window.location.search);
+const courseName = params.get("course") || localStorage.getItem("selectedCourse");
+const course = courseData[courseName];
+
+if (course) {
+
+document.getElementById("courseTitle").textContent = courseName;
+document.getElementById("courseName").textContent = courseName;
+document.getElementById("courseIcon").textContent = course.icon;
+document.getElementById("courseDescription").textContent = course.description;
+document.getElementById("courseTopics").textContent = "Topics: " + course.topics;
+document.getElementById("courseLearning").textContent = course.learning;
+
+document.getElementById("enrollButton").onclick = function() {
+enrollCourse(courseName);
+};
+
+} else {
+
+document.getElementById("courseName").textContent = "Course Not Found";
+document.getElementById("courseDescription").textContent =
+"Please select a course from the Home page.";
+
+document.getElementById("enrollButton").style.display = "none";
+
+}
+
+function enrollCourse(name) {
+
+let courses = JSON.parse(
+localStorage.getItem("enrolledCourses") || "[]"
+);
+
+if (courses.includes(name)) {
+alert("You are already enrolled in " + name + "!");
+return;
+}
+
+courses.push(name);
+
+localStorage.setItem(
+"enrolledCourses",
+JSON.stringify(courses)
+);
+
+alert("Successfully enrolled in " + name + "! 🎉");
+
+}
+
+</script>
+
+</body>
+</html>

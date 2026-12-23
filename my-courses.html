@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Courses | Springboard NextGen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <div class="logo">Springboard<span>NextGen.</span></div>
+    <a href="dashboard.html" class="nav-btn">← Dashboard</a>
+</nav>
+</header>
+
+<section class="section">
+
+<div class="section-heading">
+    <span class="tag">MY LEARNING</span>
+    <h2>My Courses 📚</h2>
+    <p>Explore your enrolled learning courses.</p>
+</div>
+
+<div class="course-grid" id="myCoursesGrid"></div>
+
+<p id="emptyMessage" style="text-align:center; margin:30px;">
+    You haven't enrolled in any courses yet.
+    Visit Explore Courses to enroll!
+</p>
+
+</section>
+
+<footer>
+    <h2>Springboard<span>NextGen.</span></h2>
+    <p>Independent student redesign concept – Not an official Infosys platform.</p>
+</footer>
+
+<script>
+<script>
+
+function displayCourses() {
+
+    const courses = JSON.parse(
+        localStorage.getItem("enrolledCourses") || "[]"
+    );
+
+    const completedCourses = JSON.parse(
+        localStorage.getItem("completedCourses") || "[]"
+    );
+
+    const grid = document.getElementById("myCoursesGrid");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    grid.innerHTML = "";
+
+    if (courses.length === 0) {
+        emptyMessage.style.display = "block";
+        return;
+    }
+
+    emptyMessage.style.display = "none";
+
+    courses.forEach(course => {
+
+        const card = document.createElement("div");
+        card.className = "course-card";
+
+        const icon = document.createElement("div");
+        icon.className = "course-icon";
+        icon.textContent = "📚";
+
+        const heading = document.createElement("h3");
+        heading.textContent = course;
+
+        const description = document.createElement("p");
+        description.textContent = "You are enrolled in this course.";
+
+        const status = document.createElement("span");
+        status.className = "status";
+
+        const button = document.createElement("button");
+        button.className = "primary-btn";
+
+        if (completedCourses.includes(course)) {
+
+            status.textContent = "COMPLETED ✅";
+            button.textContent = "Completed";
+
+            button.disabled = true;
+
+        } else {
+
+            status.textContent = "IN PROGRESS";
+
+            button.textContent = "Mark as Completed";
+
+            button.onclick = function() {
+
+                completedCourses.push(course);
+
+                localStorage.setItem(
+                    "completedCourses",
+                    JSON.stringify(completedCourses)
+                );
+
+                displayCourses();
+
+            };
+
+        }
+
+        card.appendChild(icon);
+        card.appendChild(heading);
+        card.appendChild(description);
+        card.appendChild(status);
+        card.appendChild(button);
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+displayCourses();
+
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Progress | Springboard NextGen</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header>
+<nav class="navbar">
+<div class="logo">Springboard<span>NextGen.</span></div>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="my-courses.html">My Courses</a>
+<a href="certificates.html">Certificates</a>
+</div>
+<a href="dashboard.html" class="nav-btn">← Dashboard</a>
+</nav>
+</header><section class="section"><div class="section-heading">
+<span class="tag">LEARNING ANALYTICS</span>
+<h2>My Learning Progress 📊</h2>
+<p>Track your skill development journey.</p>
+</div><div class="course-grid"><div class="course-card">
+<h3>📚 Enrolled Courses</h3>
+<h2 id="enrolledCount">0</h2>
+<p>Courses started</p>
+</div><div class="course-card">
+<h3>🏆 Completed Courses</h3>
+<h2 id="completedCount">0</h2>
+<p>Courses completed</p>
+</div><div class="course-card">
+<h3>📈 Overall Progress</h3>
+<h2 id="overallProgress">0%</h2>
+<div class="progress">
+<div id="overallBar" style="width:0%"></div>
+</div>
+<p>Your learning achievement</p>
+</div></div><div class="section-heading" style="margin-top:50px;">
+<h2>Course-wise Progress</h2>
+<p>Your individual learning status.</p>
+</div><div class="course-grid" id="progressGrid"></div></section><footer>
+<h2>Springboard<span>NextGen.</span></h2>
+<p>Independent student redesign concept – Not an official Infosys platform.</p>
+<p>© 2026 Springboard NextGen. Student Project.</p>
+</footer><script>
+
+const courses = [
+{ name: "Programming", icon: "💻" },
+{ name: "Cloud Computing", icon: "☁️" },
+{ name: "Cybersecurity", icon: "🔐" },
+{ name: "Artificial Intelligence", icon: "🤖" }
+];
+
+const enrolled = JSON.parse(localStorage.getItem("enrolledCourses") || "[]");
+const completed = JSON.parse(localStorage.getItem("completedCourses") || "[]");
+
+const enrolledCourses = courses.filter(course =>
+enrolled.includes(course.name)
+);
+
+const completedCourses = courses.filter(course =>
+completed.includes(course.name)
+);
+
+const total = courses.length;
+const completedCount = completedCourses.length;
+const enrolledCount = enrolledCourses.length;
+
+const overall = Math.round((completedCount / total) * 100);
+
+document.getElementById("enrolledCount").textContent = enrolledCount;
+document.getElementById("completedCount").textContent = completedCount;
+document.getElementById("overallProgress").textContent = overall + "%";
+document.getElementById("overallBar").style.width = overall + "%";
+
+const grid = document.getElementById("progressGrid");
+
+courses.forEach(course => {
+
+let percentage = 0;
+let status = "Not Started";
+
+if (completed.includes(course.name)) {
+percentage = 100;
+status = "Completed";
+}
+else if (enrolled.includes(course.name)) {
+percentage = 50;
+status = "In Progress";
+}
+
+const card = document.createElement("div");
+card.className = "course-card";
+
+card.innerHTML = `
+<div class="course-icon">${course.icon}</div>
+<h3>${course.name}</h3>
+<h2>${percentage}%</h2>
+<div class="progress">
+<div style="width:${percentage}%"></div>
+</div>
+<p>${status}</p>
+`;
+
+grid.appendChild(card);
+
+});
+
+</script></body>
+</html>

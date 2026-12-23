@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Springboard NextGen</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header>
+<nav class="navbar">
+<div class="logo">Springboard<span>NextGen.</span></div>
+<a href="index.html" class="nav-btn">← Back Home</a>
+</nav><div style="text-align:center;padding:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+<a href="certificates.html" class="nav-btn">🏆 My Certificates</a>
+<a href="internships.html" class="nav-btn">🚀 Explore Internships</a>
+<a href="profile.html" class="nav-btn">👤 My Profile</a>
+<a href="progress.html" class="nav-btn">📊 My Progress</a>
+<a href="my-courses.html" class="nav-btn">📚 My Courses</a>
+</div>
+</header><section class="section"><div class="section-heading">
+<span class="tag">STUDENT LEARNING SPACE</span>
+<h2>Welcome Back, Student! 👋</h2>
+<p>Your learning journey starts here. Keep growing every day!</p>
+</div><div class="course-card" style="text-align:center;margin:25px auto;max-width:500px;">
+<h3>👤 Student Profile</h3>
+<p id="dashboardName">Welcome, Student!</p>
+<p id="dashboardInterest">Learning Interest: Not selected</p>
+<a href="profile.html" class="nav-btn">Edit Profile</a>
+</div><div class="course-grid"><div class="course-card">
+<div class="course-icon">📚</div>
+<h3>Enrolled Courses</h3>
+<h2 id="totalEnrolled">0</h2>
+<p>Total enrolled courses</p>
+</div><div class="course-card">
+<div class="course-icon">🏆</div>
+<h3>Completed Courses</h3>
+<h2 id="totalCompleted">0</h2>
+<p>Successfully completed</p>
+</div><div class="course-card">
+<div class="course-icon">📖</div>
+<h3>In Progress</h3>
+<h2 id="totalInProgress">0</h2>
+<p>Courses still learning</p>
+</div><div class="course-card">
+<div class="course-icon">🎯</div>
+<h3>Completion Rate</h3>
+<h2 id="completionRate">0%</h2>
+<p>Overall course completion</p>
+</div></div>
+</section><section class="section"><div class="section-heading">
+<h2>My Learning Journey 📈</h2>
+<p>Track your enrolled courses and completion status.</p>
+</div><div class="course-grid" id="learningJourney"></div><p id="noCoursesMessage" style="text-align:center;display:none;margin:25px;">
+You haven't enrolled in any courses yet. Explore courses to get started!
+</p></section><footer>
+<h2>Springboard<span>NextGen.</span></h2>
+<p>Independent student redesign concept – Not an official Infosys platform.</p>
+</footer><script>
+
+window.addEventListener("DOMContentLoaded", function() {
+
+    // Student Profile
+    const savedProfile = localStorage.getItem("studentProfile");
+
+    if (savedProfile) {
+        try {
+            const profile = JSON.parse(savedProfile);
+
+            document.getElementById("dashboardName").textContent =
+                "Welcome, " + (profile.name || "Student") + "! 👋";
+
+            document.getElementById("dashboardInterest").textContent =
+                "Learning Interest: " + (profile.interest || "Not selected");
+
+        } catch(error) {
+            console.log("Unable to load profile.");
+        }
+    }
+
+    // Course Data
+    const enrolled = JSON.parse(
+        localStorage.getItem("enrolledCourses") || "[]"
+    );
+
+    const completed = JSON.parse(
+        localStorage.getItem("completedCourses") || "[]"
+    );
+
+    const total = enrolled.length;
+
+    const completedCount = enrolled.filter(
+        course => completed.includes(course)
+    ).length;
+
+    const inProgress = total - completedCount;
+
+    const rate = total === 0
+        ? 0
+        : Math.round((completedCount / total) * 100);
+
+    // Update Statistics
+    document.getElementById("totalEnrolled").textContent = total;
+
+    document.getElementById("totalCompleted").textContent =
+        completedCount;
+
+    document.getElementById("totalInProgress").textContent =
+        inProgress;
+
+    document.getElementById("completionRate").textContent =
+        rate + "%";
+
+    // Learning Journey
+    const journey = document.getElementById("learningJourney");
+    const noCourses = document.getElementById("noCoursesMessage");
+
+    if (total === 0) {
+        noCourses.style.display = "block";
+    } else {
+
+        noCourses.style.display = "none";
+
+        enrolled.forEach(course => {
+
+            const isCompleted = completed.includes(course);
+            const progressValue = isCompleted ? 100 : 0;
+
+            const card = document.createElement("div");
+            card.className = "course-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "📚 " + course;
+
+            const status = document.createElement("p");
+            status.textContent = isCompleted
+                ? "Status: Completed ✅"
+                : "Status: In Progress";
+
+            const progressText = document.createElement("p");
+            progressText.textContent =
+                "Completion: " + progressValue + "%";
+
+            const progressBar = document.createElement("div");
+            progressBar.className = "progress";
+
+            const progressFill = document.createElement("div");
+            progressFill.style.width = progressValue + "%";
+
+            progressBar.appendChild(progressFill);
+
+            card.appendChild(heading);
+            card.appendChild(status);
+            card.appendChild(progressText);
+            card.appendChild(progressBar);
+
+            journey.appendChild(card);
+
+        });
+    }
+
+});
+
+</script></body>
+</html>

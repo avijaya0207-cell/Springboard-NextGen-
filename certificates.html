@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Certificates | Springboard NextGen</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header>
+<nav class="navbar">
+<div class="logo">Springboard<span>NextGen.</span></div><div class="nav-links">
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="my-courses.html">My Courses</a>
+<a href="progress.html">My Progress</a>
+<a href="profile.html">My Profile</a>
+</div><a href="index.html" class="nav-btn">← Home</a>
+
+</nav>
+</header><section class="section"><div class="section-heading">
+<span class="tag">MY ACHIEVEMENTS</span>
+<h2>My Certificates 🏆</h2>
+<p>Celebrate your learning journey and achievements.</p>
+</div><div class="course-grid" id="certificateGrid"></div></section><footer>
+<h2>Springboard<span>NextGen.</span></h2>
+<p>Independent student redesign concept. Not an official Infosys platform.</p>
+<p>© 2026 Springboard NextGen. Student Project.</p>
+</footer><script>
+
+const courses = [
+{
+name: "Programming",
+title: "Programming Fundamentals",
+icon: "🏅"
+},
+{
+name: "Cloud Computing",
+title: "Cloud Computing Basics",
+icon: "🎓"
+},
+{
+name: "Cybersecurity",
+title: "Cybersecurity Basics",
+icon: "🔐"
+},
+{
+name: "Artificial Intelligence",
+title: "Artificial Intelligence Basics",
+icon: "🤖"
+}
+];
+
+const enrolled = JSON.parse(localStorage.getItem("enrolledCourses") || "[]");
+const completed = JSON.parse(localStorage.getItem("completedCourses") || "[]");
+
+const grid = document.getElementById("certificateGrid");
+
+courses.forEach(course => {
+
+let status = "NOT STARTED";
+let statusClass = "pending";
+
+if (completed.includes(course.name)) {
+status = "COMPLETED";
+statusClass = "completed";
+}
+else if (enrolled.includes(course.name)) {
+status = "IN PROGRESS";
+statusClass = "pending";
+}
+
+const card = document.createElement("div");
+card.className = "course-card certificate";
+
+card.innerHTML = `
+<div class="course-icon">${course.icon}</div>
+<h3>${course.title}</h3>
+<p>Certificate status: ${status === "COMPLETED" ? "Completed" : status === "IN PROGRESS" ? "In Progress" : "Not Started"}</p>
+<span class="status ${statusClass}">${status === "COMPLETED" ? "DEMO CERTIFICATE" : status}</span>
+`;
+
+grid.appendChild(card);
+
+});
+
+</script></body>
+</html>
